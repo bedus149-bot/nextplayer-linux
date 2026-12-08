@@ -1,0 +1,28 @@
+name: Build package
+on:
+  release:
+    types: [published]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - run: pacman -Syu --noconfirm base-devel github-cli
+      - uses: actions/checkout@v4
+      - name: Build
+        run: |
+          useradd -m builder
+          chown -R builder .
+          su builder -c "makepkg -f --nodeps"
+      - name: Check that it installs
+        run: |
+          pacman -U --noconfirm ./nextplayer-linux-[0-9]*.pkg.tar.zst
+          python -c "import mpv, PySide6.QtQuick"
+          python -m unittest discover -s tests
+      - name: Attach to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release upload "$GITHUB_REF_NAME" ./nextplayer-linux-[0-9]*.pkg.tar.zst
