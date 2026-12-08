@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Next Player
+GenericName=Video Player
+Comment=Play local and network videos
+Exec=nextplayer %U
+Icon=nextplayer
+Terminal=false
+Categories=AudioVideo;Video;Player;
+MimeType=video/mp4;video/x-matroska;video/webm;video/x-msvideo;video/quicktime;video/x-flv;video/mpeg;video/mp2t;video/3gpp;video/ogg;video/x-ms-wmv;
+StartupWMClass=nextplayer
