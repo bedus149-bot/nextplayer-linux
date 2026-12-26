@@ -33,7 +33,7 @@ Optional: `sudo pacman -S mpv-mpris` for media keys.
 - Player: audio and subtitle tracks, external files, delays, 0.2x–4x speed, chapters,
   zoom modes, loop, shuffle, control lock, rotate, picture in picture, background
   play, mouse and touch gestures, keyboard shortcuts, network streams
-- Settings: theme (including pure black), library, player, gestures, audio, subtitles,
+- Settings: light, dark or pure black, with 11 colour themes (Material 3 Expressive), library, player, gestures, audio, subtitles,
   import and export
 
 ## Not included

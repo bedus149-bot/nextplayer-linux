@@ -238,7 +238,7 @@ Item {
             Slide {
                 id: seekbar
                 Layout.fillWidth: true
-                tint: "#B4C5FF"
+                tint: Theme.playerAccent
                 from: 0
                 to: Math.max(1, view.s.duration)
                 onMoved: player.seekTo(value)

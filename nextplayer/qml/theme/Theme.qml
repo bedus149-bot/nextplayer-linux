@@ -1,25 +1,33 @@
 pragma Singleton
 import QtQuick
+import "Palettes.js" as Palettes
 
-// Colors from core/ui/theme/Color.kt
+// Palettes.js holds the colour themes; the chosen one is applied here.
 QtObject {
     readonly property bool dark: backend.prefs.themeConfig === "ON" || (backend.prefs.themeConfig === "SYSTEM" && systemDark)
     readonly property bool black: dark && backend.prefs.useHighContrastDarkTheme
-    readonly property color primary: dark ? "#80D5D2" : "#006A68"
-    readonly property color primaryText: dark ? "#003736" : "#FFFFFF"
-    readonly property color primaryContainer: dark ? "#00504E" : "#9CF1EE"
-    readonly property color primaryContainerText: dark ? "#9CF1EE" : "#00504E"
-    readonly property color secondaryContainer: dark ? "#324B4A" : "#CCE8E6"
-    readonly property color secondaryContainerText: dark ? "#CCE8E6" : "#324B4A"
-    readonly property color surface: black ? "#000000" : dark ? "#0E1514" : "#F4FBF9"
-    readonly property color textColor: dark ? "#DDE4E3" : "#161D1C"
-    readonly property color textMuted: dark ? "#BEC9C7" : "#3F4948"
-    readonly property color outline: dark ? "#889392" : "#6F7978"
-    readonly property color outlineVariant: dark ? "#3F4948" : "#BEC9C7"
-    readonly property color container: black ? "#101414" : dark ? "#1A2120" : "#E9EFEE"
-    readonly property color containerHigh: dark ? "#252B2B" : "#E3E9E8"
-    readonly property color containerHighest: dark ? "#2F3635" : "#DDE4E3"
-    readonly property color error: dark ? "#FFB4AB" : "#BA1A1A"
+    readonly property var themes: Palettes.themes
+    readonly property var chosen: themes.find(t => t.key === backend.prefs.colorTheme) || themes[0]
+    readonly property var colors: dark ? chosen.dark : chosen.light
+    readonly property color primary: colors.primary
+    readonly property color primaryText: colors.onPrimary
+    readonly property color primaryContainer: colors.primaryContainer
+    readonly property color primaryContainerText: colors.onPrimaryContainer
+    readonly property color secondaryContainer: colors.secondaryContainer
+    readonly property color secondaryContainerText: colors.onSecondaryContainer
+    readonly property color tertiary: colors.tertiary
+    readonly property color tertiaryContainer: colors.tertiaryContainer
+    readonly property color tertiaryContainerText: colors.onTertiaryContainer
+    readonly property color surface: black ? "#000000" : colors.surface
+    readonly property color textColor: colors.onSurface
+    readonly property color textMuted: colors.onSurfaceVariant
+    readonly property color outline: colors.outline
+    readonly property color outlineVariant: colors.outlineVariant
+    readonly property color container: black ? colors.surfaceContainerLow : colors.surfaceContainer
+    readonly property color containerHigh: colors.surfaceContainerHigh
+    readonly property color containerHighest: colors.surfaceContainerHighest
+    readonly property color error: colors.error
+    readonly property color playerAccent: chosen.playerAccent
 
     function icon(name) { return assets + "/icons/" + name + ".svg" }
     function time(seconds) {

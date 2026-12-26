@@ -11,6 +11,7 @@ CACHE = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "next
 # Names and defaults follow ApplicationPreferences.kt and PlayerPreferences.kt.
 DEFAULTS = {
     "sortBy": "TITLE", "sortOrder": "ASCENDING", "themeConfig": "SYSTEM",
+    "colorTheme": "CLASSIC",
     "useHighContrastDarkTheme": False, "markLastPlayedMedia": True, "isHistoryPaused": False,
     "libraryFolders": [], "excludeFolders": [], "mediaViewMode": "FOLDERS", "mediaLayoutMode": "LIST",
     "showDurationField": True, "showFolderDurationField": True, "showExtensionField": False,

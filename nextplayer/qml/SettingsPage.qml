@@ -32,6 +32,7 @@ Item {
         var p = prefs
         switch (section) {
         case "appearance": return [
+            { type: "themes", key: "colorTheme", title: "Colour theme", sub: "Material 3 Expressive palettes" },
             pick("themeConfig", "Dark theme", [["SYSTEM", "System Default"], ["OFF", "Off"], ["ON", "On"]]),
             sw("useHighContrastDarkTheme", "High contrast dark theme", "Use pure black background for dark theme")]
         case "library": {
@@ -140,7 +141,17 @@ Item {
                     id: content
                     anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; margins: 16 }
                     spacing: 16
-                    Icon { visible: row.type === "section"; glyph: row.modelData.glyph || "" }
+                    Rectangle {
+                        // Tonal icon badges, cycling through the three accent roles.
+                        readonly property var tones: [
+                            [Theme.primaryContainer, Theme.primaryContainerText],
+                            [Theme.secondaryContainer, Theme.secondaryContainerText],
+                            [Theme.tertiaryContainer, Theme.tertiaryContainerText]]
+                        visible: row.type === "section"
+                        implicitWidth: 44; implicitHeight: 44; radius: 16
+                        color: tones[row.index % 3][0]
+                        Icon { anchors.centerIn: parent; glyph: row.modelData.glyph || ""; color: parent.tones[row.index % 3][1] }
+                    }
                     ColumnLayout {
                         Layout.fillWidth: true
                         spacing: 4
@@ -150,6 +161,13 @@ Item {
                             visible: text !== ""
                             text: row.type === "range" ? (Math.round(slider.value * 100) / 100) + row.modelData.unit : row.modelData.sub || ""
                             color: Theme.textMuted; font.pixelSize: 12; wrapMode: Text.Wrap; elide: Text.ElideNone
+                        }
+                        ThemePicker {
+                            Layout.fillWidth: true
+                            Layout.topMargin: 8
+                            visible: row.type === "themes"
+                            value: row.type === "themes" ? row.value : ""
+                            onPicked: v => backend.setPref("colorTheme", v)
                         }
                         Slide {
                             id: slider

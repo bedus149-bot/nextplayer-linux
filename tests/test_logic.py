@@ -1,3 +1,4 @@
+import json
 import os
 import sys
 import tempfile
@@ -43,6 +44,18 @@ class StoreTests(unittest.TestCase):
         again = store.Store()
         self.assertEqual(again.playlist(pid)["items"], ["/b.mp4"])
         self.assertEqual(again.media("/b.mp4")["position"], 4.0)
+
+
+class ThemeTests(unittest.TestCase):
+    def test_every_theme_is_complete(self):
+        path = os.path.join(os.path.dirname(__file__), "..", "nextplayer/qml/theme/Palettes.js")
+        with open(path) as f:
+            themes = json.loads(f.read().split("var themes = ", 1)[1])
+        self.assertEqual(themes[0]["key"], store.DEFAULTS["colorTheme"])
+        self.assertEqual(len({t["key"] for t in themes}), len(themes))
+        for theme in themes:
+            self.assertEqual(set(theme["light"]), set(themes[0]["light"]), theme["key"])
+            self.assertEqual(set(theme["dark"]), set(themes[0]["light"]), theme["key"])
 
 
 if __name__ == "__main__":
