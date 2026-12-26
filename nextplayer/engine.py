@@ -9,6 +9,8 @@ from PySide6.QtGui import QOpenGLContext
 from PySide6.QtQml import QQmlPropertyMap
 from PySide6.QtQuick import QQuickFramebufferObject
 
+from .awake import KeepAwake
+
 MPRIS_SCRIPTS = ("/usr/lib/mpv-mpris/mpris.so", "/etc/mpv/scripts/mpris.so")
 URL_PREFIXES = ("http://", "https://", "rtsp://", "rtmp://")
 
@@ -40,6 +42,8 @@ class Player(QObject):
         self._resume_at = 0.0
         self._video_track = "auto"
         self._order = []
+        self._awake = KeepAwake()
+        self._video_enabled = True
         locale.setlocale(locale.LC_NUMERIC, "C")
         self.mpv = mpv.MPV(vo="libmpv", config=False, osc=False, input_default_bindings=False,
                            input_vo_keyboard=False, keep_open="yes", idle="yes",
@@ -97,6 +101,12 @@ class Player(QObject):
             self._set(key, value)
             if key == "eof" and value and self._loaded:
                 self._on_end()
+        self._update_awake()
+
+    def _update_awake(self):
+        v = self._state.value
+        self._awake.set(bool(v("active") and self._video_enabled and not v("paused")
+                             and not v("eof") and not v("error")))
 
     # ---- queue ----
     @Slot("QVariantList", int)
@@ -232,6 +242,7 @@ class Player(QObject):
         self.mpv.command("stop")
         self._set("active", False)
         self._set("path", "")
+        self._update_awake()
         self.closed.emit()
 
     def _next_index(self, step, wrap):
@@ -385,6 +396,8 @@ class Player(QObject):
     @Slot(bool)
     def setVideoEnabled(self, enabled):
         """Video decoding is switched off while playing in the background."""
+        self._video_enabled = enabled
+        self._update_awake()
         if not enabled:
             self._video_track = self.mpv.vid or "auto"
             self.mpv["vid"] = "no"
